@@ -26,7 +26,7 @@ npm install
 
 # 3. Create a .env file in the root
 PORT=5000
-MongoDB=mongodb://localhost:27017/api_testing
+MongoDB=your_mongodb_string
 JWT_SECRET=your_secret_key_here
 
 # 4. Start the server
@@ -55,8 +55,6 @@ npm start      # production
 | `POST` | `/record` | Create a new record | Admin |
 | `PUT` | `/record/update/:id` | Update a record | Admin |
 | `PUT` | `/record/delete/:id` | Delete a record | Admin |
-
-**Record fields:** `amount`, `amountType` (income/expense), `category`, `date`, `description`
 
 **Supported query filters on `GET /record`:**
 - `?type=income` or `?type=expense` — filter by amount type
@@ -98,18 +96,6 @@ Authorization: Bearer <token>
   }
 }
 ```
-
-**How it works:**
-1. User sends `userId` and `password` to `/auth/login`
-2. Server verifies credentials against the database (password compared using **bcrypt**)
-3. If valid, a **JWT token** is generated containing user's `_id`, `userId`, `role`, and `status`
-4. Token expires after **24 hours**
-5. All subsequent API requests must include this token in the `Authorization` header
-6. The `authenticateToken` middleware extracts and verifies the token on every protected route, attaching the decoded user data to `req.user`
-
-**Inactive users** are blocked at login with a `403 Forbidden` response.
-
----
 
 ## 📊 Task 3 — Dashboard Summary APIs
 
@@ -181,16 +167,6 @@ Access control is enforced at **two levels** using Express middleware:
 | Update user roles | ❌ | ❌ | ✅ |
 | Update user status | ❌ | ❌ | ✅ |
 
-### How it's applied (example from `routes/record.js`):
-```js
-recordRouter.use(authenticateToken);  // all routes need valid JWT
-
-recordRouter.get('/', authorizationRole('Analyst', 'Admin'), getAllRecords);
-recordRouter.post('/', authorizationRole('Admin'), createRecords);
-recordRouter.put('/update/:id', authorizationRole('Admin'), updateRecords);
-recordRouter.put('/delete/:id', authorizationRole('Admin'), deleteRecords);
-```
-
 ---
 
 ## ✅ Task 5 — Validation & Error Handling
@@ -237,7 +213,7 @@ All error responses follow a consistent structure:
 
 ### Database: MongoDB (Document Database)
 
-This project uses **MongoDB** as the persistence layer, accessed through the **Mongoose ODM** (Object Document Mapper).
+This project uses **MongoDB**.
 
 **Why MongoDB?**
 - Flexible schema suits financial records with varying categories
