@@ -1,8 +1,8 @@
-import recordModel from "../models/record";
+import recordModel from "../models/record.js";
 
 export const getRecentRecords = async (req, res) => {
     try {
-        const userId = req.user.id;
+        const userId = req.user._id;
         const records = await recordModel
             .find({ user: userId })
             .sort({ date: -1 })

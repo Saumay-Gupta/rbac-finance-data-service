@@ -1,7 +1,8 @@
-import recordModel from "../models/record";
+import mongoose from "mongoose";
+import recordModel from "../models/record.js";
 export const getCategorySummary = async (req, res) => {
     try {
-        const userId = req.user.id;
+        const userId = req.user._id;
 
         const categoryData = await recordModel.aggregate([
             {

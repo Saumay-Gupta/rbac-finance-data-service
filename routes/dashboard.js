@@ -2,8 +2,8 @@ import { Router } from "express";
 import authenticateToken from "../middlewares/authenticateToken.js";
 import authorizationRole from "../middlewares/authorizationRoles.js";
 import getDashboardSummary from "../controllers/getDashboardSummary.js";
-import getCategorySummary from "../controllers/getCategorySummary.js";
-import getRecentRecords from "../controllers/getRecentActivity.js";
+import { getCategorySummary } from "../controllers/getCategorySummary.js";
+import { getRecentRecords } from "../controllers/getRecentActivity.js";
 
 const dashboardRouter = Router();
 

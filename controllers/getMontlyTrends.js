@@ -1,10 +1,10 @@
 import mongoose from "mongoose";
-import recordModel from "../models/record";
+import recordModel from "../models/record.js";
 
 
 export const getMonthlyTrends = async (req, res) => {
     try {
-        const userId = req.user.id
+        const userId = req.user._id;
         const trends = await recordModel.aggregate([
             {
                 $match: {

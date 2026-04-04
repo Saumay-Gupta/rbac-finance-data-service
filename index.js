@@ -6,6 +6,7 @@ import userRouter from './routes/user.js'
 import recordRouter from './routes/record.js'
 import dashboardRouter from './routes/dashboard.js'
 import { connectDB } from "./connectDB.js";
+import { swaggerUi, swaggerSpec } from "./swaggerConfig.js";
 
 env.config();
 
@@ -13,6 +14,9 @@ const app = express();
 app.use(express.json());
 
 connectDB();
+
+// Swagger API Documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Public routes (no auth required)
 app.use('/auth', authRouter);
